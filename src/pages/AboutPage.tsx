@@ -9,6 +9,7 @@ import BookCover from '../components/BookCover';
 import ChapterReader from '../components/ChapterReader';
 import ArtistProfile from '../components/ArtistProfile';
 import StudioGallery from '../components/StudioGallery';
+import InterviewFeature from '../components/InterviewFeature';
 import '../styles/about-profile.css';
 import type { ShelfControl } from '../features/bookshelf/BookshelfScene';
 const BookshelfScene = lazy(() => import('../features/bookshelf/BookshelfScene'));
@@ -37,7 +38,7 @@ export default function AboutPage() {
     {small ? <MobileBookshelf reduced={reduce} onRead={(id, button) => { returnFocus.current = button; read(id); }} /> : staticMode ? <div className="book-catalogue">{chapters.map(c => <button className="book-catalogue-item" key={c.id} onClick={e => { returnFocus.current = e.currentTarget; read(c.id); }} aria-label={t(`Open ${c.spine}: ${c.title}`)}><BookCover chapter={c} /><span><span>{t(c.number)}{t(" — ")}{t(c.spine)}</span><span>{t(c.subtitle)}</span></span></button>)}</div> : <div className="shelf-viewport"><div className="shelf-stage">{fontsReady && <Suspense fallback={<span className="sr-only">{t("Preparing the bookshelf…")}</span>}><BookshelfScene onSelect={id => { setSelected(id); if (id) returnFocus.current = document.querySelector<HTMLButtonElement>(`[data-chapter="${id}"]`); }} onOpen={read} onHover={setHovered} onFailure={() => setFailed(true)} controls={controls} paused={!!chapter || full} /></Suspense>}<div className="shelf-baseline" aria-hidden="true" /></div></div>}
     {!staticMode && <nav className="chapter-strip" aria-label={t("Choose a chapter")}>{chapters.map(c => <button key={c.id} data-chapter={c.id} className={selected === c.id ? 'active' : ''} aria-label={t(`Select ${c.spine}: ${c.title}`)} aria-pressed={selected === c.id} onFocus={() => setHovered(c.id)} onClick={e => { returnFocus.current = e.currentTarget; controls.current?.select(c.id); }}><span>{t(c.number)}</span>{t(c.spine)}</button>)}</nav>}
     <footer className="about-footer"><button className="text-link" onClick={e => { returnFocus.current = e.currentTarget; setParams({ read: 'biography' }); }}>{t("Read full biography ")}<span aria-hidden="true"><Icon name="diagonal" /></span></button><span className="shelf-hint">{t(selected ? current?.title : hovered ? current?.title : staticMode ? 'Choose a chapter to read' : 'Choose a book. Take a closer look.')}</span>{selected && !staticMode ? <div className="shelf-actions"><button onClick={() => { controls.current?.reset(); setSelected(null); }}>{t("Return")}</button><button onClick={() => controls.current?.open()}>{t("Open chapter ")}<Icon name="diagonal" /></button></div> : <span className="about-edition">{t("Yi Kai / Personal archive")}</span>}</footer>
-    </section><StudioGallery /><ArtistProfile />
+    </section><StudioGallery /><InterviewFeature /><ArtistProfile />
     {(chapter || full) && <ChapterReader chapter={chapter || chapters[0]} full={full} onChange={read} onClose={close} returnFocus={returnFocus} />}
   </main>;
 }
