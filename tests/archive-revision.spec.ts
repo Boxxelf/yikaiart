@@ -19,7 +19,7 @@ test('Memory browser has local address, photo navigation, directory and history'
  await dialog.getByRole('button',{name:'Next photograph in browser'}).click();await expect(dialog.locator('.memory-screen-copy h2')).not.toHaveText('Preparing an exhibition in Taipei');
  await dialog.getByRole('button',{name:'Browser back',exact:true}).click();await expect(dialog.locator('.memory-screen-copy h2')).toHaveText('Preparing an exhibition in Taipei');
  await dialog.getByRole('button',{name:'Browser forward',exact:true}).click();
- await dialog.getByRole('button',{name:'All photos',exact:true}).click();await expect(dialog.locator('.memory-browser-directory button')).toHaveCount(28);
+ await dialog.getByRole('button',{name:'All photos',exact:true}).click();await expect(dialog.locator('.memory-browser-directory button')).toHaveCount(30);
  await dialog.getByRole('button',{name:'Browse A family gathering',exact:true}).click();await expect(dialog.getByLabel('Simulated browser address')).toHaveValue(/houston-2026/);
  expect((await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze()).violations).toEqual([]);
  await page.keyboard.press('Escape');await expect(page.locator('.memory-display h2')).toHaveText('A family gathering');await expect(page).toHaveURL(/photo=houston-2026/);

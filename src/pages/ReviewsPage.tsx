@@ -19,7 +19,7 @@ export default function ReviewsPage(){
  useEffect(()=>{if(previous.current===review.id)return;previous.current=review.id;if(!reading)sheet.current?.scrollIntoView({block:'start'});},[review.id,reading]);
  useEffect(()=>{document.title = t(`Reviews${reading?' / '+review.author:''} — Yi Kai`);},[reading,review.author,t]);
  return <main id="main" tabIndex={-1} className="editorial-page reviews-page">
-  <header className="editorial-heading"><span className="editorial-eyebrow">{t("Words around the work / 1987 — 2015")}</span><h1>{t("Reviews")}<span>{t(".")}</span></h1><p>{t("Perspectives on a life in painting.")}</p></header>
+  <header className="editorial-heading"><span className="editorial-eyebrow">{t("Words around the work / 1987 — 2026")}</span><h1>{t("Reviews")}<span>{t(".")}</span></h1><p>{t("Perspectives on a life in painting.")}</p></header>
   {requested&&!reviews.some(r=>r.id===requested)&&<p className="editorial-notice" role="status">{t("That perspective could not be found. Explore the reviews below.")}</p>}
   <div className="reviews-desk">
    <nav className="review-index" aria-label={t("Choose a review")}>{reviews.map((r,i)=><button key={r.id} aria-current={r.id===review.id?'true':undefined} onClick={()=>choose(r.id)}><span>{t(i===0||reviews[i-1].year!==r.year?r.year:'')}</span><span>{t(reviewLabel(r))}</span></button>)}</nav>

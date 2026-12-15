@@ -7,7 +7,7 @@ export type Review={id:string;author:string;byline:string;year:number;role:strin
 const organizations:Record<string,string>={
  'tammi-schneider':'Claremont Graduate University','alice-king':'Alisan Fine Arts','david-pagel':'Los Angeles Times','andi-campognone':'Museum of Art and History, Lancaster','robert-jacobson':'Minneapolis Institute of Arts','mary-abbe':'ARTnews','ruth-appelhof':'Minnesota Museum of American Art','dolly-fiterman':'Dolly Fiterman Fine Arts','stewart-turnquist':'Minneapolis Institute of Arts','susan-tai':'Santa Barbara Museum of Art'
 };
-const publicationNames:Record<string,string>={'archive-historic-preservation':'Historic Preservation','archive-gallery-guide-west':'Art Now Gallery Guide / West Coast','archive-china-times':'China Times Weekly','archive-gallery-guide-midwest':'Art Now Gallery Guide / Midwest'};
+const publicationNames:Record<string,string>={'archive-historic-preservation':'Historic Preservation','archive-gallery-guide-west':'Art Now Gallery Guide / West Coast','archive-china-times':'China Times Weekly','archive-gallery-guide-midwest':'Art Now Gallery Guide / Midwest','archive-sing-tao-daily':'Sing Tao Daily / New York Edition'};
 const scan=(n:number,caption:string):ReviewScan=>{const s=scans.find(x=>x.sourceFilename===`IMG_${n}.jpeg`)!;return {path:s.display,alt:caption,caption,width:s.width,height:s.height};};
 export const reviews:Review[]=[
  ...texts.map(r=>({...r,organization:organizations[r.id],...(r.id==='mary-abbe'?{

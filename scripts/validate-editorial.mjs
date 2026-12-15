@@ -3,10 +3,10 @@ import assert from 'node:assert/strict';
 import sharp from 'sharp';
 const read=async name=>JSON.parse(await fs.readFile(`src/content/${name}.json`,'utf8'));
 const holdings=await read('holdings'), collectionArchive=await read('collection-archive'), press=await read('press-archive'), archive=[...collectionArchive,...press];
-assert.equal(collectionArchive.length,6);assert.equal(press.length,4);
-assert.equal(holdings.length,16);assert.equal(archive.length,10);
-const items=[...holdings,...archive];assert.equal(new Set(items.map(i=>i.id)).size,26);
-assert.deepEqual(archive.map(i=>i.sourceFilename).sort(),Array.from({length:10},(_,i)=>`${182+i}.jpg`));
+assert.equal(collectionArchive.length,6);assert.equal(press.length,5);
+assert.equal(holdings.length,16);assert.equal(archive.length,11);
+const items=[...holdings,...archive];assert.equal(new Set(items.map(i=>i.id)).size,27);
+assert.deepEqual(archive.filter(i=>i.id!=='archive-sing-tao-daily').map(i=>i.sourceFilename).sort(),Array.from({length:10},(_,i)=>`${182+i}.jpg`));
 const assets=new Set();
 for(const item of items){
  assert.ok(item.title&&item.alt&&item.image.width>0&&item.image.height>0,item.id);

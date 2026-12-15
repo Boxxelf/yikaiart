@@ -90,5 +90,28 @@
       "width": 1414,
       "height": 1138
     }
+  },
+  {
+    "id": "archive-sing-tao-daily",
+    "title": "Reporting on a national museum",
+    "date": "2026",
+    "category": "archive",
+    "documentType": "Newspaper page",
+    "kind": "archive",
+    "description": "Page B3 of the New York edition of Sing Tao Daily reports on the bipartisan commission established by Congress to study the creation of a National Museum of Asian Pacific American History and Culture. In its report to the President and Congress, the commission unanimously recommended establishing the museum in Washington, D.C. This is a report on the December 5, 2026 presentation at the U.S. Capitol, which Yi Kai attended; the article covers the event and does not discuss Yi Kai or his work.",
+    "medium": "",
+    "dimensions": "",
+    "collector": "",
+    "location": "",
+    "source": "",
+    "sourceFilename": "sing-tao-daily-b3.jpg",
+    "alt": "Reporting on a national museum — archival photograph",
+    "reviewNotes": "用户确认：说明写明这是 Yi Kai 出席的报告会的报道，并非关于他本人的报道。",
+    "image": {
+      "thumbnail": "collections/archive-sing-tao-daily-thumb.webp",
+      "display": "collections/archive-sing-tao-daily-display.webp",
+      "width": 1279,
+      "height": 1294
+    }
   }
 ]

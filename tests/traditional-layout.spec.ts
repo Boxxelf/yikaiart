@@ -1,10 +1,10 @@
 import {test,expect} from '@playwright/test';
-for(const width of [320,390,768,1024,1440])test(`All 18 Traditional Chinese reviews keep prose in the reading column at ${width}px`,async({page})=>{
+for(const width of [320,390,768,1024,1440])test(`All 19 Traditional Chinese reviews keep prose in the reading column at ${width}px`,async({page})=>{
  await page.setViewportSize({width,height:1000});await page.emulateMedia({reducedMotion:'reduce'});
  await page.goto('/reviews?lang=zh-Hant');
- await expect(page.locator('.review-mobile-select option')).toHaveCount(18);
+ await expect(page.locator('.review-mobile-select option')).toHaveCount(19);
  const ids=await page.locator('.review-mobile-select option').evaluateAll(items=>items.map(item=>(item as HTMLOptionElement).value));
- expect(ids).toHaveLength(18);
+ expect(ids).toHaveLength(19);
  for(const id of ids){
   await page.goto(`/reviews?review=${id}&lang=zh-Hant`);
   await expect(page.locator('.review-article-text>.translation-note')).toBeVisible();

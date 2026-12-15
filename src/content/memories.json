@@ -586,5 +586,47 @@
       "height": 1888
     },
     "checklistNumber": 28
+  },
+  {
+    "id": "capitol-2026-01",
+    "sourceFilename": "capitol-group.jpg",
+    "kind": "photo",
+    "year": 2026,
+    "dateSource": "用户确认：2026 年 12 月 5 日（12/05/2026）。",
+    "location": "Washington, D.C.",
+    "title": "At the U.S. Capitol",
+    "description": "With fellow attendees at the U.S. Capitol in Washington, D.C., on December 5, 2026, for the presentation of the report on creating a National Museum of Asian Pacific American History and Culture — a milestone for Asian Americans.",
+    "descriptionOriginal": "12/05/2026 Yikai在华盛顿国会大厦内参加美国亚洲和太平洋群岛历史，文化博物馆筹建报告会。其为美国亚裔里程碑式的一大壮举。",
+    "alt": "With fellow attendees at the U.S. Capitol in Washington, D.C., on December 5, 2026, for the presentation of the report on creating a National Museum of Asian Pacific American History and Culture — a milestone for Asian Americans.",
+    "reviewStatus": "artist-confirmed",
+    "reviewNotes": "用户确认：人名只写 Yi Kai 与“与会嘉宾”（fellow attendees），不辨认其他人物。",
+    "image": {
+      "thumbnail": "memories/capitol-2026-01-thumb.webp",
+      "display": "memories/capitol-2026-01-display.webp",
+      "width": 1702,
+      "height": 1276
+    },
+    "checklistNumber": 29
+  },
+  {
+    "id": "capitol-2026-02",
+    "sourceFilename": "capitol-four.jpg",
+    "kind": "photo",
+    "year": 2026,
+    "dateSource": "用户确认：2026 年 12 月 5 日（12/05/2026）。",
+    "location": "Washington, D.C.",
+    "title": "A milestone for Asian Americans",
+    "description": "With fellow attendees at the U.S. Capitol on December 5, 2026, during the presentation of the report on creating a National Museum of Asian Pacific American History and Culture.",
+    "descriptionOriginal": "12/05/2026 Yikai在华盛顿国会大厦内参加美国亚洲和太平洋群岛历史，文化博物馆筹建报告会。其为美国亚裔里程碑式的一大壮举。",
+    "alt": "With fellow attendees at the U.S. Capitol on December 5, 2026, during the presentation of the report on creating a National Museum of Asian Pacific American History and Culture.",
+    "reviewStatus": "artist-confirmed",
+    "reviewNotes": "用户确认：人名只写 Yi Kai 与“与会嘉宾”（fellow attendees），不辨认其他人物。",
+    "image": {
+      "thumbnail": "memories/capitol-2026-02-thumb.webp",
+      "display": "memories/capitol-2026-02-display.webp",
+      "width": 1896,
+      "height": 1280
+    },
+    "checklistNumber": 30
   }
 ]

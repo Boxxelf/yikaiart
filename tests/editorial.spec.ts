@@ -6,7 +6,7 @@ import { reviews } from '../src/content/reviews';
 
 test('Reviews: every author, reader navigation, deep links and focus restoration', async ({page})=>{
  await page.goto('/reviews');
- await expect(page.locator('.review-index button')).toHaveCount(18);
+ await expect(page.locator('.review-index button')).toHaveCount(19);
  for(const [index,review] of reviews.entries()){
   await page.locator('.review-index button').nth(index).click();
   await expect(page.locator('.review-sheet-author h2')).toHaveText(review.title||review.author);

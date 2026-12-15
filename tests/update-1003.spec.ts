@@ -61,7 +61,7 @@ test('Fragmented Self has ten ordered works and teaching history retains the mov
  await expect(page.locator('#teaching li').last()).toContainText('1983 – 1985');
 });
 test('All four publications move to Reviews and old collection links still reach their text and scan',async({page})=>{
- for(const id of ['archive-historic-preservation','archive-gallery-guide-west','archive-china-times','archive-gallery-guide-midwest']){
+ for(const id of ['archive-historic-preservation','archive-gallery-guide-west','archive-china-times','archive-gallery-guide-midwest','archive-sing-tao-daily']){
   await page.goto(`/collections?collection=${id}`);
   await expect(page).toHaveURL(new RegExp(`/reviews\\?review=${id}&read=1`));
   const reader=page.getByRole('dialog');

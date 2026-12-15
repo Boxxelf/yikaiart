@@ -8,7 +8,7 @@ test('One album click inserts a photo, reveals English copy, and supports enlarg
  await page.goto('/memories');
  await page.getByRole('button',{name:'Pick up and open photo album'}).click();
  await expect(page.getByRole('dialog',{name:'The photo album'})).toBeVisible();
- await expect(page.getByRole('button',{name:'All 28',exact:true})).toBeVisible();
+ await expect(page.getByRole('button',{name:'All 30',exact:true})).toBeVisible();
  await expect(page.locator('.memory-photo-card')).toHaveCount(4);
  await expect(page.locator('.memory-webgl canvas')).toBeVisible();
  await expect(page.getByRole('button',{name:'Place in memory box'})).toHaveCount(0);
@@ -32,18 +32,18 @@ test('One album click inserts a photo, reveals English copy, and supports enlarg
  await expect(page.locator('.memory-display h2')).toHaveText('Preparing an exhibition in Taipei');
 });
 
-test('Album paging reaches all 28 items and keyboard activation loads the right caption',async({page})=>{
+test('Album paging reaches all 30 items and keyboard activation loads the right caption',async({page})=>{
  await page.emulateMedia({reducedMotion:'reduce'});
  await page.goto('/memories');
  await page.getByRole('button',{name:'Pick up and open photo album'}).click();
  const titles=new Set<string>();
- for(let i=0;i<7;i++){
+ for(let i=0;i<8;i++){
   await page.getByRole('combobox',{name:'Album pages'}).selectOption(String(i));
   for(const title of await page.locator('.memory-photo-title').allTextContents())titles.add(title);
  }
- expect(titles.size).toBe(28);
+ expect(titles.size).toBe(30);
  expect([...titles].some(t=>t.includes('Handwritten'))).toBe(false);
- await page.getByRole('button',{name:'Photographs 27',exact:true}).click();
+ await page.getByRole('button',{name:'Photographs 29',exact:true}).click();
  await page.getByRole('button',{name:'Load Preparing an exhibition in Taipei',exact:true}).focus();
  await page.keyboard.press('Enter');
  await expect(page.locator('.memory-display h2')).toHaveText('Preparing an exhibition in Taipei');
